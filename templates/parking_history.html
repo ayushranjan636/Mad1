@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="card">
+        <h2>My Parking History</h2>
+        {% if reservations %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lot Name</th>
+                        <th>Spot</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Total Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in reservations %}
+                    <tr>
+                        <td>{{ res.parking_spot.parking_lot.name }}</td>
+                        <td>{{ res.parking_spot.spot_number }}</td>
+                        <td>{{ res.check_in_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ res.check_out_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>₹{{ "%.2f"|format(res.total_cost) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You have no past reservations.</p>
+        {% endif %}
+    </div>
+{% endblock %}

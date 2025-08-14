@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>All Parking Spots Status</h2>
+
+    {% for lot in lots %}
+        <div class="card">
+            <h3>{{ lot.name }}</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                {% for spot in lot.spots.order_by('spot_number') %}
+                    <div style="
+                        padding: 10px; 
+                        border: 1px solid #ccc; 
+                        border-radius: 5px; 
+                        width: 100px;
+                        text-align: center;
+                    ">
+                        <strong>{{ spot.spot_number }}</strong><br>
+                        <span>{{ spot.status.value }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <p>No parking lots found.</p>
+    {% endfor %}
+{% endblock %}

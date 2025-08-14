@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - GOGO Parking{% endblock %}
+
+{% block content %}
+    <div class="card" style="text-align: center; padding: 40px 20px; background-color: #ffffff;">
+        <h1 style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem;">Welcome to GOGO Parking</h1>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px auto;">The simplest and fastest way to find and reserve your parking spot. No more circling the block!</p>
+        
+        {% if 'user_id' not in session %}
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <a href="{{ url_for('login') }}" style="display: inline-block; padding: 12px 25px; background-color: var(--secondary-color); color: white; text-decoration: none; border-radius: 5px; font-size: 1rem; font-weight: 500;">Login</a>
+                <a href="{{ url_for('register') }}" style="display: inline-block; padding: 12px 25px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-size: 1rem; font-weight: 500;">Register</a>
+            </div>
+        {% else %}
+             <p style="font-size: 1.1rem;">Welcome back! Let's manage your parking.</p>
+             {% if session.get('user_role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" style="display: inline-block; padding: 12px 25px; background-color: var(--secondary-color); color: white; text-decoration: none; border-radius: 5px; font-size: 1rem; font-weight: 500;">Go to Admin Dashboard</a>
+             {% else %}
+                <a href="{{ url_for('user_dashboard') }}" style="display: inline-block; padding: 12px 25px; background-color: var(--secondary-color); color: white; text-decoration: none; border-radius: 5px; font-size: 1rem; font-weight: 500;">Go to My Dashboard</a>
+             {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}

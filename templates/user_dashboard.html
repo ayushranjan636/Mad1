@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>My Dashboard</h2>
+
+    <div class="card">
+        <h3>My Active Reservation</h3>
+        {% if reservation %}
+            <p>You have an active reservation.</p>
+            <ul>
+                <li><strong>Lot:</strong> {{ reservation.parking_spot.parking_lot.name }}</li>
+                <li><strong>Spot:</strong> {{ reservation.parking_spot.spot_number }}</li>
+                <li><strong>Checked In:</strong> {{ reservation.check_in_time.strftime('%Y-%m-%d %H:%M') }} (UTC)</li>
+            </ul>
+            <form action="{{ url_for('release_spot', res_id=reservation.id) }}" method="POST">
+                <button type="submit" class="button-danger">Release Spot & Check Out</button>
+            </form>
+        {% else %}
+            <p>You have no active reservations. Book a spot below!</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Book a New Spot</h3>
+        {% if not reservation %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lot Name</th>
+                        <th>Address</th>
+                        <th>Price/hr</th>
+                        <th>Available Spots</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lot in lots %}
+                    <tr>
+                        <td>{{ lot.name }}</td>
+                        <td>{{ lot.address }}</td>
+                        <td>₹{{ "%.2f"|format(lot.price_per_hour) }}</td>
+                        <td>{{ lot.available_spots }} / {{ lot.capacity }}</td>
+                        <td>
+                            {% if lot.available_spots > 0 %}
+                                <form action="{{ url_for('book_spot', lot_id=lot.id) }}" method="POST">
+                                    <button type="submit">Book Now</button>
+                                </form>
+                            {% else %}
+                                <button disabled>Full</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You must release your current spot before booking a new one.</p>
+        {% endif %}
+    </div>
+{% endblock %}
